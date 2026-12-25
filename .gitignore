@@ -1,0 +1,21 @@
+# Thong tin bi mat (Wi-Fi, token Telegram, dia chi Google Sheets)
+VongDeoESP32/secrets.h
+secrets.h
+
+# PlatformIO / build
+.pio/
+build/
+*.bin
+*.elf
+
+# File tam
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Du lieu do ca nhan
+bp_data.csv
+raw_*.csv

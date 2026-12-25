@@ -1,0 +1,9 @@
+# Bang phan vung cho ESP32 4 MB: 3 MB cho chuong trinh (ban cu chi con ~5 KB trong o vung 1,25 MB mac dinh).
+# Arduino-ESP32 3.x tu dung file nay khi no nam trong thu muc sketch. NVS giu nguyen vi tri 0x9000
+# nen Wi-Fi, bot Telegram va nguong da luu khong bi mat.
+# Name,   Type, SubType, Offset,  Size, Flags
+nvs,      data, nvs,     0x9000,  0x5000,
+otadata,  data, ota,     0xe000,  0x2000,
+app0,     app,  ota_0,   0x10000, 0x300000,
+spiffs,   data, spiffs,  0x310000,0xE0000,
+coredump, data, coredump,0x3F0000,0x10000,

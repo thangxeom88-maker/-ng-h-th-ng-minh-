@@ -4,7 +4,7 @@
 
 **Theo dõi tín hiệu sinh lý tại cổ tay và gửi cảnh báo khi có dấu hiệu té ngã**
 
-[Nguyên mẫu](#nguyên-mẫu) · [Kết quả thử nghiệm](#kết-quả-thử-nghiệm) · [Kiến trúc hệ thống](#kiến-trúc-hệ-thống) · [Kết nối](#kết-nối) · [Kế hoạch kiểm thử](#kế-hoạch-kiểm-thử)
+[Cài đặt](#cài-đặt-trên-máy-mới) · [Nguyên mẫu](#nguyên-mẫu) · [Kết quả thử nghiệm](#kết-quả-thử-nghiệm) · [Kiến trúc hệ thống](#kiến-trúc-hệ-thống) · [Kết nối](#kết-nối) · [Kế hoạch kiểm thử](#kế-hoạch-kiểm-thử)
 
 <img src="docs/images/vong_deo_2.jpg" width="47%" alt="Góc nghiêng của vòng tay với màn hình OLED và bo mạch ESP32 đang hoạt động">
 <img src="docs/images/vong_deo_1.jpg" width="47%" alt="Mặt trước vòng tay hiển thị trạng thái chờ đeo, giờ và địa chỉ IP nội bộ">
@@ -12,6 +12,22 @@
 *Nguyên mẫu sau khi lắp ráp. Ở chế độ chờ đeo, màn hình hiển thị giờ, kết nối Wi-Fi và địa chỉ truy cập trên mạng nội bộ.*
 
 </div>
+
+## Cài đặt trên máy mới
+
+| Tài liệu Word | Nội dung |
+| --- | --- |
+| [01 · Cài đặt ESP32 trên máy Windows mới](docs/01-Cai-dat-ESP32-tren-may-moi.docx?raw=1) | Tải dự án, cài Arduino IDE, chọn bo, nạp qua USB và ghép nối trình duyệt. |
+| [02 · Cấu hình Telegram Bot và Google Sheets](docs/02-Telegram-Bot-va-Google-Sheets.docx?raw=1) | Tạo bot, lấy Chat ID, triển khai Apps Script và kiểm tra từng dịch vụ. |
+
+**Lần đầu cài đặt**, đọc mục 1–4 của tài liệu 01 và sao chép [secrets.example.h](VongDeoESP32/secrets.example.h) thành `secrets.h` trong cùng thư mục. Nếu cần nhận cảnh báo hoặc lưu dữ liệu, làm tiếp tài liệu 02 trước khi nạp. Nếu chỉ thử Wi-Fi, điền tên mạng và mật khẩu rồi chuyển thẳng đến mục 5 của tài liệu 01.
+
+- [Firmware ESP32](VongDeoESP32/VongDeoESP32.ino) đã biên dịch với Arduino ESP32 3.2.0, U8g2 2.36.19, ArduinoJson 7.4.3 và UniversalTelegramBot 1.3.0.
+- [Công cụ lấy Chat ID](tools/Get-ChatId.ps1) dùng PowerShell trên Windows cho cuộc trò chuyện riêng với bot.
+- [Google Apps Script](google_apps_script/Code.gs) đọc `SHEET_ID` và `SHEET_KEY` từ **Script Properties**. Chọn hàm `testWrite` để ghi một dòng thử trước khi triển khai.
+
+> [!CAUTION]
+> Giữ riêng tệp `secrets.h`, bản firmware đã nạp khóa và quyền truy cập bảng tính. Chỉ ghép nối vòng trên mạng Wi-Fi tin cậy.
 
 ## Nguyên mẫu
 
